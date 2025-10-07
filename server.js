@@ -19,6 +19,18 @@ const server = createServer((req, res) => {
       }
     });
   }
+
+  if (req.url === "/about" && req.method === "GET") {
+    fs.readFile("./pages/about.html", "utf-8", (err, data) => {
+      if (err) {
+        res.writeHead(200, { "Content-Type": "text/html" });
+        res.end("There was a problem getting the about page");
+      } else {
+        res.writeHead(200, { "Content-Type": "text/html" });
+        res.end(data);
+      }
+    });
+  }
 });
 
 server.listen(port, hostname, () => {
